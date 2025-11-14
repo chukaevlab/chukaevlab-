@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chukaev Lab - Оживляю фотографии и создаю вирусный контент</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(139, 92, 246, 0.8); }
+        }
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .service-card {
+            transition: all 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        .emoji-big {
+            font-size: 2rem;
+        }
+        .neon-border {
+            border: 2px solid transparent;
+            background: linear-gradient(#0a0a0a, #0a0a0a) padding-box,
+                        linear-gradient(135deg, #667eea, #764ba2) border-box;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+    <!-- Header -->
+    <header class="fixed w-full top-0 bg-gray-900/95 backdrop-blur-lg z-50 border-b border-purple-500/20">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <h1 class="text-2xl font-bold gradient-text">Chukaev Lab</h1>
+                <button onclick="scrollToContact()" class="bg-purple-600 hover:bg-purple-700 px-6 py-2 rounded-full transition-all hover:scale-105">
+                    📩 Связаться
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center px-4 pt-20">
+        <div class="container mx-auto text-center">
+            <div class="float-animation inline-block mb-8">
+                <span class="text-6xl">🎬</span>
+            </div>
+            <h2 class="text-5xl md:text-7xl font-bold mb-6 gradient-text">
+                Chukaev Lab
+            </h2>
+            <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                Оживляю фотографии • Создаю вирусный контент • Делаю невозможное реальным
+            </p>
+            <div class="flex flex-wrap gap-4 justify-center mb-12">
+                <span class="bg-purple-600/20 border border-purple-500 px-4 py-2 rounded-full">⚡ Быстро</span>
+                <span class="bg-purple-600/20 border border-purple-500 px-4 py-2 rounded-full">💎 Качественно</span>
+                <span class="bg-purple-600/20 border border-purple-500 px-4 py-2 rounded-full">🔥 Креативно</span>
+            </div>
+            <button onclick="scrollToServices()" class="bg-purple-600 hover:bg-purple-700 px-8 py-4 rounded-full text-lg font-semibold transition-all hover:scale-105 pulse-glow">
+                Посмотреть услуги ↓
+            </button>
+        </div>
+    </section>
+    <!-- Main Services -->
+    <section class="py-20 px-4" id="services">
+        <div class="container mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 gradient-text">
+                Что я делаю
+            </h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <!-- Оживление фото -->
+                <div class="service-card bg-gray-800/50 backdrop-blur border border-purple-500/20 rounded-2xl p-8 hover:border-purple-500/50">
+                    <div class="emoji-big mb-4">🎬</div>
+                    <h3 class="text-2xl font-bold mb-4">Оживляю фотографии</h3>
+                    <p class="text-gray-300">Старые снимки становятся живыми: моргают, дышат, двигаются. Магия технологий для ваших воспоминаний.</p>
+                </div>
+                <!-- Создание клипов -->
+                <div class="service-card bg-gray-800/50 backdrop-blur border border-purple-500/20 rounded-2xl p-8 hover:border-purple-500/50">
+                    <div class="emoji-big mb-4">🎥</div>
+                    <h3 class="text-2xl font-bold mb-4">Создаю клипы</h3>
+                    <p class="text-gray-300">Для праздников, юбилеев, соцсетей или просто «для души». Профессиональный монтаж и креативная подача.</p>
+                </div>
+                <!-- Любые идеи -->
+                <div class="service-card bg-gray-800/50 backdrop-blur border border-purple-500/20 rounded-2xl p-8 hover:border-purple-500/50">
+                    <div class="emoji-big mb-4">💡</div>
+                    <h3 class="text-2xl font-bold mb-4">Воплощаю любые идеи</h3>
+                    <p class="text-gray-300">Расскажите, чего хотите, а я сделаю. Нестандартные решения для уникальных задач.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Fake Photos Section -->
+    <section class="py-20 px-4 bg-gradient-to-b from-purple-900/10 to-gray-900">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 gradient-text">
+                    🔥 Креативные фейк-фото
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Делаю контент для эмоций, реакций и вирусных постов. Это не студийная ретушь — это искусство создавать WOW-эффект!
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Фото со знаменитостями -->
+                <div class="neon-border rounded-2xl p-8 bg-gray-800/30 backdrop-blur">
+                    <div class="text-4xl mb-4">1️⃣</div>
+                    <h3 class="text-2xl font-bold mb-4">Фото с любой знаменитостью</h3>
+                    <p class="text-gray-300 mb-4">Илон Маск, Джонни Депп, Том Круз, Путин, Человек-паук и другие.</p>
+                    <ul class="text-purple-400 space-y-2">
+                        <li>✓ Селфи</li>
+                        <li>✓ Рукопожатие</li>
+                        <li>✓ Объятие</li>
+                    </ul>
+                    <p class="text-sm text-gray-400 mt-4">Всё как будто по-настоящему!</p>
+                </div>
+                <!-- Добавление людей -->
+                <div class="neon-border rounded-2xl p-8 bg-gray-800/30 backdrop-blur">
+                    <div class="text-4xl mb-4">2️⃣</div>
+                    <h3 class="text-2xl font-bold mb-4">Добавлю человека на фото</h3>
+                    <p class="text-gray-300 mb-4">Девушку или парня — будто вы вместе и момент пойман «вживую».</p>
+                    <ul class="text-purple-400 space-y-2">
+                        <li>✓ Реалистичные позы</li>
+                        <li>✓ Естественное освещение</li>
+                        <li>✓ Идеальная композиция</li>
+                    </ul>
+                </div>
+                <!-- Эпичный хаос -->
+                <div class="neon-border rounded-2xl p-8 bg-gray-800/30 backdrop-blur">
+                    <div class="text-4xl mb-4">3️⃣</div>
+                    <h3 class="text-2xl font-bold mb-4">Создам эпичный «хаос»</h3>
+                    <p class="text-gray-300 mb-4">Взорванная машина, квартира после вечеринки или апокалипсис без последствий 😄</p>
+                    <ul class="text-purple-400 space-y-2">
+                        <li>✓ Максимальный реализм</li>
+                        <li>✓ Шоковый эффект</li>
+                        <li>✓ Вирусный потенциал</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 bg-yellow-500/10 border border-yellow-500/30 rounded-2xl p-6 max-w-3xl mx-auto">
+                <p class="text-yellow-400 text-center">
+                    ⚠️ <strong>Важно:</strong> Возможны лёгкие искажения — это часть фейк-эффекта. 
+                    Контент развлекательный, реалистичный, но шуточный.
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- How It Works -->
+    <section class="py-20 px-4">
+        <div class="container mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 gradient-text">
+                Как я работаю
+            </h2>
+            
+            <div class="grid md:grid-cols-4 gap-8 max-w-5xl mx-auto">
+                <div class="text-center">
+                    <div class="bg-purple-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                        1
+                    </div>
+                    <h3 class="font-bold mb-2">Обсуждение</h3>
+                    <p class="text-gray-400 text-sm">Рассказываете идею, я предлагаю решение</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-purple-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                        2
+                    </div>
+                    <h3 class="font-bold mb-2">Предоплата</h3>
+                    <p class="text-gray-400 text-sm">💰 Работаю только по предоплате</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-purple-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                        3
+                    </div>
+                    <h3 class="font-bold mb-2">Создание</h3>
+                    <p class="text-gray-400 text-sm">⏱ Работаю быстро и качественно</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-purple-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                        4
+                    </div>
+                    <h3 class="font-bold mb-2">Результат</h3>
+                    <p class="text-gray-400 text-sm">Получаете готовый контент</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section class="py-20 px-4 bg-gradient-to-t from-purple-900/20 to-gray-900" id="contact">
+        <div class="container mx-auto max-w-3xl">
+            <div class="bg-gradient-to-br from-purple-600/20 to-pink-600/20 rounded-3xl p-12 border border-purple-500/30 text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 gradient-text">
+                    Готовы начать?
+                </h2>
+                <p class="text-xl text-gray-300 mb-8">
+                    📩 Пишите прямо здесь — отвечаю быстро и помогу оформить вашу задумку в лучший вид
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="showContactModal()" class="bg-purple-600 hover:bg-purple-700 px-8 py-4 rounded-full text-lg font-semibold transition-all hover:scale-105 pulse-glow">
+                        Написать сейчас
+                    </button>
+                </div>
+                
+                <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                    <div>
+                        <span class="text-2xl">⚡</span>
+                        <p class="text-sm text-gray-400 mt-1">Быстрый ответ</p>
+                    </div>
+                    <div>
+                        <span class="text-2xl">💎</span>
+                        <p class="text-sm text-gray-400 mt-1">Премиум качество</p>
+                    </div>
+                    <div>
+                        <span class="text-2xl">🔥</span>
+                        <p class="text-sm text-gray-400 mt-1">Креативный подход</p>
+                    </div>
+                    <div>
+                        <span class="text-2xl">💰</span>
+                        <p class="text-sm text-gray-400 mt-1">Честные цены</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="py-8 px-4 border-t border-gray-800">
+        <div class="container mx-auto text-center">
+            <p class="text-gray-400">© 2024 Chukaev Lab. Создаю магию из пикселей.</p>
+        </div>
+    </footer>
+    <!-- Contact Modal -->
+    <div id="contactModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-gray-800 rounded-2xl p-8 max-w-lg w-full border border-purple-500/30">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">Свяжитесь со мной</h3>
+                <button onclick="closeContactModal()" class="text-gray-400 hover:text-white text-2xl">×</button>
+            </div>
+            <p class="text-gray-300 mb-6">
+                Выберите удобный способ связи для обсуждения вашего проекта:
+            </p>
+            <div class="space-y-4">
+                <a href="#" class="block bg-purple-600/20 hover:bg-purple-600/30 border border-purple-500/30 rounded-xl p-4 transition-all">
+                    <span class="text-lg">📧 Email</span>
+                </a>
+                <a href="#" class="block bg-purple-600/20 hover:bg-purple-600/30 border border-purple-500/30 rounded-xl p-4 transition-all">
+                    <span class="text-lg">💬 Telegram</span>
+                </a>
+                <a href="#" class="block bg-purple-600/20 hover:bg-purple-600/30 border border-purple-500/30 rounded-xl p-4 transition-all">
+                    <span class="text-lg">📱 WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <script>
+        function scrollToServices() {
+            document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+        }
+        function scrollToContact() {
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+        function showContactModal() {
+            document.getElementById('contactModal').classList.remove('hidden');
+            document.getElementById('contactModal').classList.add('flex');
+        }
+        function closeContactModal() {
+            document.getElementById('contactModal').classList.add('hidden');
+            document.getElementById('contactModal').classList.remove('flex');
+        }
+        // Smooth appearance animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.service-card, .neon-border');
+            elements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+        // Parallax effect for hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.float-animation');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
